@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CivicAI – Smart civic issue reporting and management platform powered by AI." />
+  <title>CivicAI – Smart Civic Issue Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== LANDING PAGE ===== -->
+  <div id="page-landing" class="page active">
+    <nav class="nav-bar glass">
+      <div class="nav-brand">
+        <span class="brand-icon">⚙</span>
+        <span class="brand-name">Civic<span class="brand-accent">AI</span></span>
+      </div>
+      <div class="nav-links">
+        <button class="btn-ghost" onclick="showLogin('citizen')">Citizen Login</button>
+        <button class="btn-primary" onclick="showLogin('admin')">Admin Portal</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🏛 AI-Powered Civic Management</div>
+        <h1 class="hero-title">Report. Track. <span class="gradient-text">Resolve.</span></h1>
+        <p class="hero-subtitle">CivicAI uses intelligent analysis to route civic issues to the right department instantly — from potholes to power outages.</p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-lg pulse-btn" onclick="showLogin('citizen')">Report an Issue</button>
+          <button class="btn-outline btn-lg" onclick="showLogin('admin')">Admin Dashboard</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-chip"><span class="stat-num">2,847</span><span class="stat-lbl">Reports Filed</span></div>
+          <div class="stat-chip"><span class="stat-num">94%</span><span class="stat-lbl">Resolution Rate</span></div>
+          <div class="stat-chip"><span class="stat-num">4</span><span class="stat-lbl">Departments</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-preview glass">
+          <div class="preview-header">
+            <div class="preview-dot red"></div><div class="preview-dot yellow"></div><div class="preview-dot green"></div>
+            <span class="preview-title">Live Dashboard</span>
+          </div>
+          <div class="preview-cards">
+            <div class="mini-card urgent"><span class="mini-icon">🕳</span><span>Pothole – MG Road</span><span class="badge badge-red">SEV 9</span></div>
+            <div class="mini-card"><span class="mini-icon">💡</span><span>Streetlight – Sec 14</span><span class="badge badge-yellow">SEV 6</span></div>
+            <div class="mini-card"><span class="mini-icon">🗑</span><span>Garbage – Park Ave</span><span class="badge badge-orange">SEV 7</span></div>
+            <div class="mini-card resolved"><span class="mini-icon">✅</span><span>Water Leak – Main St</span><span class="badge badge-green">DONE</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="features-section">
+      <h2 class="section-title">How CivicAI Works</h2>
+      <div class="features-grid">
+        <div class="feature-card glass">
+          <div class="feature-icon">📸</div>
+          <h3>Snap & Submit</h3>
+          <p>Upload a photo of any civic issue. Our AI instantly identifies the problem type and severity.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Routing</h3>
+          <p>Reports are auto-routed to the correct department — Roads, Sanitation, Electrical, or Water.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon">📍</div>
+          <h3>Live Tracking</h3>
+          <p>Track your report status in real time. Get notified when action is taken on your submission.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon">🏛</div>
+          <h3>Admin Command</h3>
+          <p>Departments and police get a smart dashboard with AI-ranked priorities and analytics.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div id="modal-login" class="modal-overlay hidden">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="login-citizen" class="login-panel hidden">
+        <div class="modal-icon">👤</div>
+        <h2>Citizen Login</h2>
+        <p class="modal-sub">Access your reports and chat assistant</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input id="c-email" type="email" placeholder="citizen@city.gov" value="aarav@city.gov"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="c-pass" type="password" placeholder="••••••••" value="demo1234"/>
+        </div>
+        <button class="btn-primary full-width" onclick="loginCitizen()">Login as Citizen</button>
+        <div class="demo-note">🔑 Demo credentials pre-filled</div>
+      </div>
+      <div id="login-admin" class="login-panel hidden">
+        <div class="modal-icon">🛡</div>
+        <h2>Admin Portal</h2>
+        <p class="modal-sub">Department & police access</p>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="admin-role">
+            <option value="super_admin">Super Admin</option>
+            <option value="department_admin">Department Admin (Roads)</option>
+            <option value="police">Police User</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" value="admin2024"/>
+        </div>
+        <button class="btn-primary full-width" onclick="loginAdmin()">Login to Dashboard</button>
+        <div class="demo-note">🔑 Demo credentials pre-filled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CITIZEN DASHBOARD ===== -->
+  <div id="page-citizen" class="page hidden">
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar glass">
+        <div class="sidebar-brand">
+          <span class="brand-icon">⚙</span>
+          <span class="brand-name">Civic<span class="brand-accent">AI</span></span>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" id="nav-my-reports" onclick="citizenTab('my-reports')">
+            <span class="nav-icon">📋</span><span>My Reports</span>
+          </button>
+          <button class="nav-item" id="nav-new-report" onclick="citizenTab('new-report')">
+            <span class="nav-icon">➕</span><span>New Report</span>
+          </button>
+          <button class="nav-item" id="nav-chat" onclick="citizenTab('chat')">
+            <span class="nav-icon">💬</span><span>AI Assistant</span>
+          </button>
+          <button class="nav-item" id="nav-analytics" onclick="citizenTab('analytics')">
+            <span class="nav-icon">📈</span><span>My Stats</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-chip">
+            <div class="user-avatar">A</div>
+            <div>
+              <div class="user-name">Aarav Sharma</div>
+              <div class="user-role">Citizen</div>
+            </div>
+          </div>
+          <button class="btn-ghost logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- My Reports Tab -->
+        <div id="tab-my-reports" class="tab-panel active">
+          <div class="panel-header">
+            <h1>My Reports</h1>
+            <span class="panel-sub">Track all your submitted civic issues</span>
+          </div>
+          <div class="report-list" id="citizen-report-list"></div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="tab-analytics" class="tab-panel hidden">
+          <div class="panel-header">
+            <h1>My Stats</h1>
+            <span class="panel-sub">Overview of your reporting activity</span>
+          </div>
+          <div id="citizen-analytics"></div>
+        </div>
+
+        <!-- New Report Tab -->
+        <div id="tab-new-report" class="tab-panel hidden">
+          <div class="panel-header">
+            <h1>Submit New Report</h1>
+            <span class="panel-sub">Upload a photo and describe the issue</span>
+          </div>
+          <div class="report-form glass">
+            <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-icon">📷</div>
+              <p>Click to upload or drag & drop a photo</p>
+              <span class="upload-hint">JPG, PNG up to 10MB</span>
+              <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileUpload(event)"/>
+            </div>
+            <div id="image-preview-box" class="image-preview-box hidden">
+              <img id="preview-img" src="" alt="Issue preview"/>
+              <button class="remove-img-btn" onclick="removeImage()">✕</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>📍 Location (Lat, Lng)</label>
+                <input id="report-lat" type="text" placeholder="e.g. 28.6139, 77.2090" value="28.6139, 77.2090"/>
+              </div>
+              <div class="form-group">
+                <label>🏷 Nearby Landmark / Road</label>
+                <input id="report-landmark" type="text" placeholder="e.g. MG Road, Near Bus Stop" value="MG Road, Near Bus Stop 12"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📝 Additional Note (Optional)</label>
+              <textarea id="report-note" placeholder="Describe what you see — e.g. 'This pothole is very deep, cars are swerving'"></textarea>
+            </div>
+            <div class="form-group">
+              <label>📊 Similar nearby reports (last 7 days)</label>
+              <input id="report-dupes" type="number" min="0" max="20" value="3" placeholder="0"/>
+            </div>
+            <button class="btn-primary btn-lg full-width" id="analyze-btn" onclick="analyzeReport()">
+              🤖 Analyze with AI
+            </button>
+          </div>
+
+          <!-- AI Result -->
+          <div id="ai-result-box" class="ai-result glass hidden">
+            <h3>🤖 AI Analysis Result</h3>
+            <div id="ai-result-content"></div>
+            <button class="btn-primary" onclick="submitReport()">Submit Report</button>
+          </div>
+        </div>
+
+        <!-- Chat Tab -->
+        <div id="tab-chat" class="tab-panel hidden">
+          <div class="panel-header">
+            <h1>AI Assistant</h1>
+            <span class="panel-sub">Ask about your reports or get help</span>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="citizen-chat-messages">
+              <div class="chat-msg ai-msg">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">Hi Aarav! I'm your CivicAI assistant. I can help you track your reports, guide you on submitting new ones, or answer any questions. How can I help today?</div>
+              </div>
+            </div>
+            <div class="quick-replies" id="citizen-quick-replies">
+              <button class="qr-chip" onclick="quickReply('citizen', 'What is the status of my pothole report?')">Pothole status</button>
+              <button class="qr-chip" onclick="quickReply('citizen', 'List all my reports')">All reports</button>
+              <button class="qr-chip" onclick="quickReply('citizen', 'How do I report a new issue?')">How to report</button>
+              <button class="qr-chip" onclick="quickReply('citizen', 'Show me my resolved reports')">Resolved</button>
+            </div>
+            <div class="chat-input-bar">
+              <input id="citizen-chat-input" type="text" placeholder="Ask about your reports…" onkeydown="if(event.key==='Enter') sendCitizenChat()"/>
+              <button class="btn-primary" onclick="sendCitizenChat()">Send</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div id="page-admin" class="page hidden">
+    <div class="app-shell">
+      <aside class="sidebar glass">
+        <div class="sidebar-brand">
+          <span class="brand-icon">⚙</span>
+          <span class="brand-name">Civic<span class="brand-accent">AI</span></span>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" id="nav-admin-reports" onclick="adminTab('reports')">
+            <span class="nav-icon">📊</span><span>Reports</span>
+          </button>
+          <button class="nav-item" id="nav-admin-analytics" onclick="adminTab('analytics')">
+            <span class="nav-icon">📈</span><span>Analytics</span>
+          </button>
+          <button class="nav-item" id="nav-admin-chat" onclick="adminTab('chat')">
+            <span class="nav-icon">💬</span><span>AI Assistant</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-chip">
+            <div class="user-avatar admin-avatar">🛡</div>
+            <div>
+              <div class="user-name" id="admin-name-display">Admin</div>
+              <div class="user-role" id="admin-role-display">—</div>
+            </div>
+          </div>
+          <button class="btn-ghost logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <!-- Reports Tab -->
+        <div id="tab-admin-reports" class="tab-panel active">
+          <div class="panel-header">
+            <h1>Report Dashboard</h1>
+            <span class="panel-sub" id="admin-scope-label">All Reports</span>
+          </div>
+          <div class="admin-stats-bar" id="admin-stats-bar"></div>
+          <div class="filter-bar">
+            <select id="filter-dept" onchange="renderAdminReports()">
+              <option value="all">All Departments</option>
+              <option value="Roads Department">Roads</option>
+              <option value="Sanitation Department">Sanitation</option>
+              <option value="Electrical Department">Electrical</option>
+              <option value="Water Department">Water</option>
+              <option value="General Grievance Cell">General</option>
+            </select>
+            <select id="filter-status" onchange="renderAdminReports()">
+              <option value="all">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <select id="filter-sev" onchange="renderAdminReports()">
+              <option value="all">All Severities</option>
+              <option value="high">High (7-10)</option>
+              <option value="mid">Medium (4-6)</option>
+              <option value="low">Low (1-3)</option>
+            </select>
+          </div>
+          <div class="report-list" id="admin-report-list"></div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="tab-admin-analytics" class="tab-panel hidden">
+          <div class="panel-header">
+            <h1>Analytics</h1>
+            <span class="panel-sub">Department-wise breakdown and trends</span>
+          </div>
+          <div id="admin-analytics-content"></div>
+        </div>
+
+        <!-- Admin Chat Tab -->
+        <div id="tab-admin-chat" class="tab-panel hidden">
+          <div class="panel-header">
+            <h1>AI Command Assistant</h1>
+            <span class="panel-sub">Query reports, get summaries, prioritize actions</span>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="admin-chat-messages">
+              <div class="chat-msg ai-msg">
+                <div class="msg-avatar">🤖</div>
+                <div class="msg-bubble">Admin Assistant ready. You can ask things like "show high severity open reports", "summarize Roads Department issues", or "how many police-notified reports this week?"</div>
+              </div>
+            </div>
+            <div class="quick-replies" id="admin-quick-replies">
+              <button class="qr-chip" onclick="quickReply('admin', 'Show high severity reports')">High severity</button>
+              <button class="qr-chip" onclick="quickReply('admin', 'Summarize all reports')">Overview</button>
+              <button class="qr-chip" onclick="quickReply('admin', 'Police notified reports')">Police flagged</button>
+              <button class="qr-chip" onclick="quickReply('admin', 'Show reports this week')">This week</button>
+            </div>
+            <div class="chat-input-bar">
+              <input id="admin-chat-input" type="text" placeholder="Query reports…" onkeydown="if(event.key==='Enter') sendAdminChat()"/>
+              <button class="btn-primary" onclick="sendAdminChat()">Send</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- AI Loading Overlay -->
+  <div id="ai-loading" class="ai-loading-overlay hidden">
+    <div class="ai-spinner-box glass">
+      <div class="ai-spinner"></div>
+      <p id="ai-loading-text">CivicAI is analyzing…</p>
+      <div class="ai-loading-steps" id="ai-loading-steps"></div>
+    </div>
+  </div>
+
+  <!-- Report Detail Drawer -->
+  <div id="report-drawer-overlay" class="drawer-overlay hidden" onclick="closeDrawer(event)"></div>
+  <div id="report-drawer" class="report-drawer glass hidden">
+    <div class="drawer-header">
+      <div id="drawer-title" class="drawer-title"></div>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="api-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
