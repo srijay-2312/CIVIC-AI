@@ -18,7 +18,7 @@ app.use(cors({
   origin(origin, callback) {
     // Requests without an Origin header (for example, local CLI health checks) are allowed.
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(new Error('Origin not allowed by CORS'));
+    return callback(null, false);
   },
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
 }));
