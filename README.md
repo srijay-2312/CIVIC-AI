@@ -66,7 +66,7 @@ cd backend
 npm install
 ```
 
-Set a strong JWT secret before starting the server.
+Set a strong JWT secret and, when needed, the comma-separated allowed frontend origins before starting the server.
 
 **Windows PowerShell**
 ```powershell
@@ -76,7 +76,7 @@ npm run dev
 
 **macOS / Linux**
 ```bash
-JWT_SECRET="replace-with-a-long-random-secret" npm run dev
+JWT_SECRET="replace-with-a-long-random-secret" CORS_ORIGIN="http://localhost:5500" npm run dev
 ```
 
 The API starts at `http://localhost:3001` by default. Check:
@@ -85,7 +85,7 @@ The API starts at `http://localhost:3001` by default. Check:
 GET http://localhost:3001/api/health
 ```
 
-You can set `PORT` to use a different backend port. The current frontend API client is configured for `http://localhost:3001/api`; update `api-client.js` if you change that address.
+You can set `PORT` to use a different backend port. `CORS_ORIGIN` accepts a comma-separated allowlist and defaults to `http://localhost:5500`. The current frontend API client is configured for `http://localhost:3001/api`; update `api-client.js` if you change that address.
 
 ### 2. Serve the frontend
 
