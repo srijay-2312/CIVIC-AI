@@ -9,7 +9,19 @@ const app  = express();
 const PORT = process.env.PORT || 3001;
 
 // ===== MIDDLEWARE =====
-app.use(cors({ origin: '*', methods: ['GET','POST','PATCH','DELETE','OPTIONS'] }));
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5500')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin(origin, callback) {
+    // Requests without an Origin header (for example, local CLI health checks) are allowed.
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error('Origin not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
