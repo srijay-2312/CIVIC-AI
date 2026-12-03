@@ -55,6 +55,14 @@ The backend creates the SQLite database and required tables on first startup. Th
 - Node.js 18 or newer
 - npm
 
+## Environment configuration
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `PORT` | Backend HTTP port | `3001` |
+| `JWT_SECRET` | Secret used to sign authentication tokens | Required |
+| `CORS_ORIGIN` | Comma-separated frontend origin allowlist | `http://localhost:5500` |
+
 ## Run locally
 
 ### 1. Start the backend
@@ -71,6 +79,7 @@ Set a strong JWT secret and, when needed, the comma-separated allowed frontend o
 **Windows PowerShell**
 ```powershell
 $env:JWT_SECRET = "replace-with-a-long-random-secret"
+$env:CORS_ORIGIN = "http://localhost:5500"
 npm run dev
 ```
 
@@ -138,8 +147,8 @@ CIVIC-AI/
 
 This is a prototype, not a production-ready civic service. Before deployment:
 
-- Configure a unique, high-entropy `JWT_SECRET`; do not rely on the development fallback in source code.
-- Replace wildcard CORS with an explicit list of trusted frontend origins.
+- Configure a unique, high-entropy `JWT_SECRET`; the backend refuses to start if it is missing.
+- Keep `CORS_ORIGIN` restricted to trusted frontend origins; it defaults to `http://localhost:5500` for local development.
 - Review authentication, authorization, validation, rate limiting, logging, and error handling.
 - Do not expose real citizen data or credentials in demo fixtures.
 - Replace heuristic report scoring with validated models and human review before using it for operational decisions.
