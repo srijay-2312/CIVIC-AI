@@ -4,7 +4,10 @@ const bcrypt = require('bcryptjs');
 const { getDb } = require('../db');
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'civicai_secret_2024';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is required.');
+}
 
 // POST /api/auth/login
 router.post('/login', async (req, res) => {
